@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(m\\ge 2\\) be an integer with \\(m\\ne 3\\), and set \\(K=\\mathbb C(X)\\). For a \\(2\\times 2m\\) matrix \\(Z\\) over \\(K\\)",
+      "id": "size-and-field",
+      "lean_fragment": "abbrev KozakiKakeiEvenFrieze.K := RatFunc ℂ\nabbrev KozakiKakeiEvenFrieze.Col (m : ℕ) := Fin (2 * m)\nabbrev KozakiKakeiEvenFrieze.Chart (R : Type*) (m : ℕ) :=\n  Matrix (Fin 2) (KozakiKakeiEvenFrieze.Col m) R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write \\(D_{i,j}(Z)\\) for the determinant of its columns \\(i,j\\), taken in that order. Call \\(Z\\) double-normalized if all minors on distinct columns are nonzero",
+      "id": "ordered-nonzero-minors",
+      "lean_fragment": "  Z 0 i * Z 1 j - Z 1 i * Z 0 j\n\ndef KozakiKakeiEvenFrieze.Admissible {m : ℕ} {R : Type*} [CommRing R]\n    (Z : Chart R m) : Prop :=\n  ∀ i j, i ≠ j → minor Z i j ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its first three columns are \\((0,-1)^{\\mathsf T},(1,0)^{\\mathsf T},(1,1)^{\\mathsf T}\\)",
+      "id": "first-three-columns",
+      "lean_fragment": "    Z 0 (first hm) = 0 ∧ Z 1 (first hm) = -1 ∧\n    Z 0 (second hm) = 1 ∧ Z 1 (second hm) = 0 ∧\n    Z 0 (third hm) = 1 ∧ Z 1 (third hm) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{i,i+1}(Z)=1\\quad(1\\le i<2m),\\qquad D_{1,2m}(Z)=1.",
+      "id": "consecutive-and-closing-minors",
+      "lean_fragment": "    (∀ (i : Col m) (hi : i.val + 1 < 2 * m), minor Z i ⟨i.val + 1, hi⟩ = 1) ∧\n    minor Z (first hm) (last hm) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reordered matrix has original column \\(\\sigma(i)\\) in position \\(i\\).",
+      "id": "column-permutation",
+      "lean_fragment": "def KozakiKakeiEvenFrieze.reorder {m : ℕ} {R : Type*} (σ : Equiv.Perm (Col m))\n    (Z : Chart R m) : Chart R m :=\n  fun a i => Z a (σ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W=LZ^\\sigma R,\\qquad L\\in\\mathrm{GL}_2(K),\\qquad\nR=\\operatorname{diag}(d_1,\\ldots,d_{2m}),\\quad d_i\\in K^\\times.",
+      "id": "matrix-equivalence",
+      "lean_fragment": "  ∃ (L : (Matrix (Fin 2) (Fin 2) K)ˣ) (d : Col m → Kˣ),\n    W = (L.val * Z) * Matrix.diagonal (fun i => (d i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a permutation \\(\\sigma\\) of the \\(2m\\) columns allowable if, for every double-normalized matrix \\(Z\\), reordering its columns by \\(\\sigma\\) gives a matrix \\(Z^\\sigma\\) with a unique double-normalized representative",
+      "id": "unique-normalized-representative",
+      "lean_fragment": "  ∀ Z : Chart K m, Normalized hm Z →\n    ∃! W, Normalized hm W ∧ MatEquivalent W (reorder σ Z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the permutations in \\(\\mathcal D_{2m}\\) are \\(i\\mapsto a+i\\) and \\(i\\mapsto a-i\\), with the same \\(a\\) for every \\(i\\).",
+      "id": "cyclic-rotations-and-reflections",
+      "lean_fragment": "  ∃ a : Col m, (∀ i, σ i = a + i) ∨ (∀ i, σ i = a - i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that \\(\\sigma\\) is allowable if and only if it is a rotation or reflection of the cyclically ordered columns.",
+      "id": "classification",
+      "lean_fragment": "  ∀ (m : ℕ) (hm : 2 ≤ m), m ≠ 3 →\n    ∀ σ : Equiv.Perm (Col m), Allowable hm σ ↔ Dihedral σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c9a99d13a4563cbc9f376c491236c20015250fe",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses this classification as membership equivalence for every permutation in each eligible even size. It states the normalization, ordered minors and uniqueness of the representative explicitly.",
+      "credit": "Yuta Kozaki and Saburo Kakei proposed Conjecture 13 in arXiv:2611.25785v1 and report checks at m = 2, 4, 5 and 6. The six-column preservation result in Proposition 11 credits Affolter, George and Ramassamy. TrureTuring contributors supply the fixed Lean theorem covering the full conjecture.",
+      "motivation": "The source constructs the action of the dihedral generators on double-normalized even frieze matrices. The conjecture asks whether any further column permutations can act everywhere outside order six.",
+      "statement": "Let \\(m\\ge 2\\) be an integer with \\(m\\ne 3\\), and set \\(K=\\mathbb C(X)\\). For a \\(2\\times 2m\\) matrix \\(Z\\) over \\(K\\), write \\(D_{i,j}(Z)\\) for the determinant of its columns \\(i,j\\), taken in that order. Call \\(Z\\) double-normalized if all minors on distinct columns are nonzero, its first three columns are \\((0,-1)^{\\mathsf T},(1,0)^{\\mathsf T},(1,1)^{\\mathsf T}\\), and\n\\[\nD_{i,i+1}(Z)=1\\quad(1\\le i<2m),\\qquad D_{1,2m}(Z)=1.\n\\]\n\nCall a permutation \\(\\sigma\\) of the \\(2m\\) columns allowable if, for every double-normalized matrix \\(Z\\), reordering its columns by \\(\\sigma\\) gives a matrix \\(Z^\\sigma\\) with a unique double-normalized representative \\(W\\) of the form\n\\[\nW=LZ^\\sigma R,\\qquad L\\in\\mathrm{GL}_2(K),\\qquad\nR=\\operatorname{diag}(d_1,\\ldots,d_{2m}),\\quad d_i\\in K^\\times.\n\\]\nThe conjecture asserts that \\(\\sigma\\) is allowable if and only if it is a rotation or reflection of the cyclically ordered columns.",
+      "title": "Dihedral symmetry of even Coxeter friezes (Kozaki–Kakei, Conjecture 13)"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个符合范围的阶数和每个列置换陈述群成员资格的充要条件，并显式给出子式次序、归一化条件及代表元的存在唯一性。",
+      "credit": "Yuta Kozaki 与 Saburo Kakei 在 arXiv:2611.25785v1 提出猜想 13，并报告半阶数为 2、4、5、6 时的计算核验。命题 11 的六列保持性引自 Affolter、George 与 Ramassamy。TrureTuring 贡献者给出了覆盖猜想全域的固定 Lean 定理。",
+      "motivation": "论文构造了二面体群生成元在偶数阶双重正规形矩阵上的作用。猜想询问，在六阶以外，是否还有其他列置换能在整个双重归一化空间上作用。",
+      "statement": "设 \\(m\\ge 2\\) 为整数，且 \\(m\\ne 3\\)，令 \\(K=\\mathbb C(X)\\)。对 \\(K\\) 上的 \\(2\\times 2m\\) 矩阵 \\(Z\\)，记 \\(D_{i,j}(Z)\\) 为依次取第 \\(i,j\\) 列所得的行列式。若 \\(Z\\) 的任意两列对应的子式均非零，前三列依次为 \\((0,-1)^{\\mathsf T},(1,0)^{\\mathsf T},(1,1)^{\\mathsf T}\\)，且\n\\[\nD_{i,i+1}(Z)=1\\quad(1\\le i<2m),\\qquad D_{1,2m}(Z)=1,\n\\]\n则称 \\(Z\\) 为双重归一化矩阵。\n\n若对每个双重归一化矩阵 \\(Z\\)，按列置换 \\(\\sigma\\) 重排所得的矩阵 \\(Z^\\sigma\\) 都有唯一形如\n\\[\nW=LZ^\\sigma R,\\qquad L\\in\\mathrm{GL}_2(K),\\qquad\nR=\\operatorname{diag}(d_1,\\ldots,d_{2m}),\\quad d_i\\in K^\\times\n\\]\n的双重归一化代表元 \\(W\\)，则称 \\(\\sigma\\) 为允许置换。猜想断言，\\(\\sigma\\) 是允许置换当且仅当它是列标号所成环的旋转或反射。",
+      "title": "偶数阶考克斯特花边图案的二面体对称性（Kozaki–Kakei 猜想 13）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133453-170E-KozakiKakeiEvenFriezeDihedral",
+  "review_scope": {
+    "boundary_cases": "The included orders are four and all even orders at least eight. The excluded order six has the larger W(B₃) action discussed next to Conjecture 13. The paper’s equations (34) and (35) give the forward successor bound and the first-to-last closing minor explicitly.",
+    "correspondence": {
+      "conclusion": "A column permutation takes each double-normalized input to a reorder having a unique equivalent double-normalized representative exactly when it is a rotation or reflection of the labeled cycle.",
+      "correspondence": "Theorem 7(ii) identifies existence of the unique double normal form with the multi-ratio-one condition on the reordered admissible chart. Thus Allowable is exactly the domain condition for the source action to be defined on all double-normalized inputs. The modular formulas give membership in the dihedral subgroup generated by (42).",
+      "definitions": "Equations (12)–(16) specify K = ℂ(X), ordered two-column determinants and the double-normalized shape. Equation (24) supplies two-sided equivalence. Equations (42)–(44) specify the dihedral generators and the reordering action.",
+      "hypotheses": "The size is a natural m with 2 ≤ m and m ≠ 3. The input ranges over charts over K with all distinct-column minors nonzero, the required first three columns, and the prescribed unit adjacent and closing minors.",
+      "reviewer": "site-review-0yifFRcrdPy_tQvw4NcG1Zk7RpuEfyxPMsaeVETM2Dw",
+      "scope": "The target registers the full range of Conjecture 13 as proposed in v1. Equation (54) transports the action to complete friezes and Remark 15 asks independently for the higher-rank SLₖ generalization. The all-size formal proof is credited to TrureTuring.",
+      "source_statement": "Section 3, Conjecture 13 on printed page 9 states that the symmetry group of the double-normalized locus equals D₂ₘ for m ≠ 3. The setting of Theorem 7 has n ≥ 4 and the even case sets n = 2m."
+    },
+    "dependencies": "The frozen target imports Mathlib for rational functions, finite indices, permutations, matrices and units. The source correspondence uses (12)–(16), (24)–(26), Theorem 7(ii), and (34)–(35), (42)–(44). The separate proof candidate imports the fixed TrureTuring declaration.",
+    "domains": "RatFunc ℂ models ℂ(X). Fin 2 and Fin (2*m) give two rows and 2m zero-based column positions. Equiv.Perm ranges over every bijection of those columns.",
+    "nonvacuity": "For n = 2m, take constant real columns (cos(jπ/n), sin(jπ/n)) in K for 0 ≤ j < n. Each distinct-column determinant is nonzero. All consecutive determinants and the first-to-last determinant equal sin(π/n), so the two products in (25) are equal. Theorem 7(ii) supplies a double-normalized chart at each included size.",
+    "preparer": "site-publication-7c9a99d13a4563cbc9f376c491236c20015250fe",
+    "reviewer": "site-review-0yifFRcrdPy_tQvw4NcG1Zk7RpuEfyxPMsaeVETM2Dw",
+    "source_sha256": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9",
+    "target_digest": "7497d07348ea5ff0ff4db768256dfa03cbcb2bc280e72e74a3880e13c6d721dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuta Kozaki",
+      "Saburo Kakei"
+    ],
+    "locator": "arXiv:2611.25785v1, §3, Conjecture 13 (printed p. 9). See §2, equations (12)–(16), (24)–(26), and Theorem 7(ii) (printed pp. 3–6) for the matrix model.",
+    "path": "README.md",
+    "prior_credit": "Kozaki and Kakei give the dihedral action in equations (42)–(44) and report computational verification of Conjecture 13 for m = 2, 4, 5, and 6. They obtain an action of the larger Weyl group W(B₃) at m = 3 using Proposition 11, which credits Affolter, George, and Ramassamy, Lemma 4.2. The TrureTuring contributors formalize the full classification in the conjecture’s stated range.",
+    "revision": "7c9a99d13a4563cbc9f376c491236c20015250fe",
+    "sha256": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9"
+  },
+  "source_digest": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9",
+  "sources": {
+    "README.md": {
+      "sha256": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev KozakiKakeiEvenFrieze.K := RatFunc ℂ\nabbrev KozakiKakeiEvenFrieze.Col (m : ℕ) := Fin (2 * m)\nabbrev KozakiKakeiEvenFrieze.Chart (R : Type*) (m : ℕ) :=\n  Matrix (Fin 2) (KozakiKakeiEvenFrieze.Col m) R\n\ndef KozakiKakeiEvenFrieze.first {m : ℕ} (hm : 2 ≤ m) : KozakiKakeiEvenFrieze.Col m :=\n  ⟨0, by omega⟩\n\ndef KozakiKakeiEvenFrieze.second {m : ℕ} (hm : 2 ≤ m) : KozakiKakeiEvenFrieze.Col m :=\n  ⟨1, by omega⟩\n\ndef KozakiKakeiEvenFrieze.third {m : ℕ} (hm : 2 ≤ m) : KozakiKakeiEvenFrieze.Col m :=\n  ⟨2, by omega⟩\n\ndef KozakiKakeiEvenFrieze.last {m : ℕ} (hm : 2 ≤ m) : KozakiKakeiEvenFrieze.Col m :=\n  ⟨2 * m - 1, by omega⟩\n\nopen KozakiKakeiEvenFrieze\n\n/-- The determinant with columns in the indicated order. -/\ndef KozakiKakeiEvenFrieze.minor {m : ℕ} {R : Type*} [CommRing R]\n    (Z : Chart R m) (i j : Col m) : R :=\n  Z 0 i * Z 1 j - Z 1 i * Z 0 j\n\ndef KozakiKakeiEvenFrieze.Admissible {m : ℕ} {R : Type*} [CommRing R]\n    (Z : Chart R m) : Prop :=\n  ∀ i j, i ≠ j → minor Z i j ≠ 0\n\ndef KozakiKakeiEvenFrieze.reorder {m : ℕ} {R : Type*} (σ : Equiv.Perm (Col m))\n    (Z : Chart R m) : Chart R m :=\n  fun a i => Z a (σ i)\n\n/-- The paper's double normal form, with the closing minor ordered first, last. -/\ndef KozakiKakeiEvenFrieze.Normalized {m : ℕ} (hm : 2 ≤ m) (Z : Chart K m) : Prop :=\n  Admissible Z ∧\n    Z 0 (first hm) = 0 ∧ Z 1 (first hm) = -1 ∧\n    Z 0 (second hm) = 1 ∧ Z 1 (second hm) = 0 ∧\n    Z 0 (third hm) = 1 ∧ Z 1 (third hm) = 1 ∧\n    (∀ (i : Col m) (hi : i.val + 1 < 2 * m), minor Z i ⟨i.val + 1, hi⟩ = 1) ∧\n    minor Z (first hm) (last hm) = 1\n\ndef KozakiKakeiEvenFrieze.MatEquivalent {m : ℕ} (W Z : Chart K m) : Prop :=\n  ∃ (L : (Matrix (Fin 2) (Fin 2) K)ˣ) (d : Col m → Kˣ),\n    W = (L.val * Z) * Matrix.diagonal (fun i => (d i).val)\n\ndef KozakiKakeiEvenFrieze.Allowable {m : ℕ} (hm : 2 ≤ m) (σ : Equiv.Perm (Col m)) : Prop :=\n  ∀ Z : Chart K m, Normalized hm Z →\n    ∃! W, Normalized hm W ∧ MatEquivalent W (reorder σ Z)\n\ndef KozakiKakeiEvenFrieze.Dihedral {m : ℕ} (σ : Equiv.Perm (Col m)) : Prop :=\n  ∃ a : Col m, (∀ i, σ i = a + i) ∨ (∀ i, σ i = a - i)\n\n/-- Kozaki–Kakei, arXiv:2611.25785v1, Conjecture 13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (hm : 2 ≤ m), m ≠ 3 →\n    ∀ σ : Equiv.Perm (Col m), Allowable hm σ ↔ Dihedral σ\n",
+    "state": "preparing",
+    "target_digest": "7497d07348ea5ff0ff4db768256dfa03cbcb2bc280e72e74a3880e13c6d721dc"
+  },
+  "target_id": "proposition"
+}
