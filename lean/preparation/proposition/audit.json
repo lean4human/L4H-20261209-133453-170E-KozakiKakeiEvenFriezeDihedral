@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four columns are included, six are excluded, and all even orders from eight onward are included. The lower bound also supplies the first three column indices.",
+      "clause": "size-and-field",
+      "conclusion": "The classification ranges over matrices of each eligible even order and over every permutation of their 2m column positions.",
+      "definitions": "RatFunc ℂ represents the field of rational functions in one variable over the complex numbers. Chart K m has two rows and 2m columns.",
+      "dependencies": "Section 2 before (12) fixes K as ℂ(X). Theorem 7 gives n ≥ 4, and §3, Conjecture 13 specializes to n = 2m with m ≠ 3.",
+      "hypotheses": "The lower bound comes from Theorem 7 and the exclusion comes from Conjecture 13. Every matrix under the Allowable predicate is over the fixed field K.",
+      "nonvacuity": "The allowed size domain contains m = 2 and all m ≥ 4. For each such size the normalized chart locus has the witnesses described in the review scope.",
+      "quantifiers": "The target quantifies over all natural numbers m satisfying 2 ≤ m and m ≠ 3. These are exactly the integers in the stated size range.",
+      "scope_and_credit": "Kozaki and Kakei specify the field and size range. The formalized classification uses that field and the same family of even sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated column index is outside the admissibility check since its determinant vanishes identically. Either orientation of a distinct pair detects the same vanishing.",
+      "clause": "ordered-nonzero-minors",
+      "conclusion": "Both the normalized inputs and the normalized representatives have all two-column minors nonzero, including pairs of nonadjacent columns.",
+      "definitions": "Equation (13) gives the two-column determinant. Lean uses the first-row entry of column i times the second-row entry of column j, minus the other product.",
+      "dependencies": "Equations (12) and (13) give the matrix locus and the ordered determinant. Lean evaluates the generic CommRing definitions at the field K.",
+      "hypotheses": "Membership in the paper’s M_n requires every genuine two-column minor to be nonzero. Normalized includes this membership condition as Admissible.",
+      "nonvacuity": "Columns (cos(jπ/n), sin(jπ/n)) for 0 ≤ j < n have nonzero determinants for every distinct pair and supply admissible inputs to Theorem 7(ii).",
+      "quantifiers": "Admissible checks every ordered pair of distinct columns, which is equivalent to checking one order of every two-column subset by antisymmetry.",
+      "scope_and_credit": "The paper defines this all-minor condition. It concerns the whole matrix locus and imposes no extra positivity or integrality condition on the entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest eligible order n = 4 these are three distinct columns, and the last column is still a separate index.",
+      "clause": "first-three-columns",
+      "conclusion": "The six equalities jointly impose exactly the first three columns of the double normal form in equations (15) and (16).",
+      "definitions": "The first, second and third column indices are 0, 1 and 2 in Fin (2*m). Rows 0 and 1 are the upper and lower entries, respectively.",
+      "dependencies": "The coordinate conditions use (15) and (16). The extra upper third entry fixes the even-order residual scaling in the uniqueness argument (34)–(36).",
+      "hypotheses": "Equation (15) fixes the first two columns and the lower third entry. Equation (16) adds the upper third entry equal to one.",
+      "nonvacuity": "The order-four chart with columns (0,−1), (1,0), (1,1), (1,2) satisfies the six equalities together with all normalized minor conditions.",
+      "quantifiers": "The six coordinate constraints hold for every input Z and every representative W that satisfies Normalized at the given size.",
+      "scope_and_credit": "The column constraints belong to the authors’ double normal form. The paper separately uses a scaling parameter when passing to its single normal form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor bound stops before the last column. The closing determinant is supplied separately, with the orientation in (35).",
+      "clause": "consecutive-and-closing-minors",
+      "conclusion": "The target imposes the n−1 forward consecutive unit minors and the unit closing minor D_{1,n}, as in the paper’s normal form.",
+      "definitions": "The Lean successor index corresponds to the paper’s i+1 after shifting labels by one. The closing minor is ordered from column 1 to column 2m.",
+      "dependencies": "Equations (34) and (35) spell out the n−1 index bound and the closing sign from (15). Equation (25) uses the same closing orientation.",
+      "hypotheses": "Each normalized matrix satisfies the consecutive and closing units along with the admissibility and fixed-coordinate conditions.",
+      "nonvacuity": "For the order-four witness, the three forward consecutive determinants are one and D_{1,4} is one. All other distinct-column minors are also nonzero.",
+      "quantifiers": "The indexed equation covers every i with a successor still in Fin (2*m), and one separate equality covers the first and last columns.",
+      "scope_and_credit": "The normalization and its determinant signs are the authors’ conventions and apply throughout the stated even-order matrix locus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity preserves every column. Under the inverse convention for naming a permutation matrix, the dihedral membership condition is invariant under inversion.",
+      "clause": "column-permutation",
+      "conclusion": "The reordered matrix is the input to matrix equivalence and eventual double normalization, with all row and column entries fixed by the reindexing.",
+      "definitions": "The function Z a (σ i) reads original column σ(i) into position i. This models the right multiplication by a column permutation matrix used in §3.",
+      "dependencies": "Section 3 uses ZPσ in equations (40) and (44). The frozen manuscript specifies the column convention, and the Lean function implements it literally.",
+      "hypotheses": "A permutation is a bijection, so distinct reordered positions always select distinct original columns and preserve admissibility.",
+      "nonvacuity": "For every eligible order there is at least the identity among the permutations. Applied to each nonempty normalized locus, it fixes every input.",
+      "quantifiers": "The target considers every bijection σ of the 2m column labels. For each such σ, the entrywise rule applies at every row a and position i.",
+      "scope_and_credit": "The permutations arise from the authors’ column-reordering action. The target keeps the classification inside the indicated symmetric group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity choices realize reflexivity. Rescaling both factors by reciprocal common scalar matrices can give multiple witnesses to the same representative.",
+      "clause": "matrix-equivalence",
+      "conclusion": "The existence of these factors gives precisely the equivalence in equation (24), with a general invertible left matrix and a diagonal right matrix.",
+      "definitions": "Units of the square matrix ring represent GL₂(K). A function into Kˣ supplies the nonzero diagonal entries of the right matrix.",
+      "dependencies": "Equation (24) defines the matrix equivalence used in Theorem 7(ii). Lean uses ordinary rectangular matrix multiplication and a diagonal unit matrix.",
+      "hypotheses": "Equation (24) requires both sides of the rescaling to be invertible. MatEquivalent takes W first and the reordered matrix second so the equality gives W = L Zσ R.",
+      "nonvacuity": "For identity reordering of a normalized matrix, W = Z with both multiplying matrices equal to the identity witnesses matrix equivalence.",
+      "quantifiers": "Once a source and representative matrix are given, the relation existentially quantifies an invertible left matrix and one unit per column.",
+      "scope_and_credit": "Kozaki and Kakei use this two-sided matrix relation for normalization. Their proof of Theorem 7(ii) locates uniqueness at the representative matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniqueness applies to W. A reordered input outside the level-one locus has no representative by Theorem 7(ii), so it witnesses failure of allowability.",
+      "clause": "unique-normalized-representative",
+      "conclusion": "For any reordered admissible chart, Theorem 7(ii) identifies existence of the unique representative with membership in the level-one locus where φ_even is defined.",
+      "definitions": "Allowable formalizes when reordering and applying φ_even yields a well-defined operation on all double-normalized inputs.",
+      "dependencies": "Equation (24) supplies the equivalence. Equations (25) and (26) and Theorem 7(ii) characterize the domain of φ_even, used for the action in (44).",
+      "hypotheses": "The input Z must satisfy Normalized. The representative must separately satisfy Normalized and MatEquivalent to reorder σ Z.",
+      "nonvacuity": "The normalized locus is inhabited for every size under review. The identity permutation has representative Z on that whole locus, with uniqueness from Theorem 7(ii).",
+      "quantifiers": "The universal input quantifier is inside the fixed permutation predicate. The unique-existence quantifier binds the representative W for each qualifying Z.",
+      "scope_and_credit": "This predicate expresses the source’s scope of symmetry on the double-normalized locus. Equations (45) and (54) describe subsequent transport involving a scaling parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is a rotation with zero offset. The sign is fixed across all positions, including the endpoints of the linear indexing convention.",
+      "clause": "cyclic-rotations-and-reflections",
+      "conclusion": "The Lean predicate gives membership in D₂ₘ as the group generated by the full cycle r and the reflection t of equation (42).",
+      "definitions": "Addition and subtraction on Fin (2*m) calculate modulo 2m. The two formulas give the rotations and reflections of that single cycle.",
+      "dependencies": "Equation (42) lists the generators, and equations (43) and (44) show their normalizability. The Lean formulas are the resulting permutations of cyclic labels.",
+      "hypotheses": "The size hypotheses ensure 2m ≥ 4, so these are the usual permutations of the cycle in §3. The ambient object is already a column bijection.",
+      "nonvacuity": "Taking a = 0 gives the identity in the positive branch and the cycle reversal fixing label 0 in the negative branch.",
+      "quantifiers": "One offset a is existentially quantified and one of two formulas holds at all indices i. The predicate requires a global orientation for the entire permutation.",
+      "scope_and_credit": "The authors establish the dihedral action in §3. TrureTuring’s later classification also proves the necessity direction within the conjecture’s range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-six action of W(B₃) in Proposition 11 and the following discussion stays outside the target. The checks at orders 4, 8, 10 and 12 lie inside it.",
+      "clause": "classification",
+      "conclusion": "Equality of the two subgroups of column permutations is membership equivalence. The target includes both dihedral sufficiency and the necessity of dihedral membership.",
+      "definitions": "Allowable specifies the domain of the authors’ reorder-and-normalize action. Dihedral specifies the subgroup acting by rotation and reflection.",
+      "dependencies": "Conjecture 13 gives the claimed equality. Equations (42)–(44) supply the included dihedral action, and Theorem 7(ii) gives the normalization required to define it.",
+      "hypotheses": "The classification assumes 2 ≤ m and m ≠ 3 and uses the normalized rational-function matrix locus. It needs no finite-list hypothesis on the permutation or order.",
+      "nonvacuity": "All eligible sizes admit normalized inputs and a nonempty dihedral subgroup. For example, at order four an adjacent transposition with the other two positions fixed lies outside that subgroup.",
+      "quantifiers": "For every eligible m and every permutation σ of its columns, the target asserts an equivalence between the two predicates.",
+      "scope_and_credit": "The 2026 conjecture belongs to Kozaki and Kakei. Their v1 reports checks at m = 2, 4, 5, 6, and TrureTuring supplies the separate complete proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "420f3f07acba372e51bd274285cbb69c84e34f44b9f20ea4869a3f7340c53286",
+  "repository": "lean4human/L4H-20261209-133453-170E-KozakiKakeiEvenFriezeDihedral",
+  "reviewer_operation": "site-review-0yifFRcrdPy_tQvw4NcG1Zk7RpuEfyxPMsaeVETM2Dw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the field and every size hypothesis, the ordered nonzero minors, both parts of double normalization, the column convention and the two-sided matrix equivalence. Theorem 7(ii) connects well-definedness under reordering with the unique representative. The target quantifies over all permutations and gives both directions of Conjecture 13 for the full eligible range. The order-six discussion and the independently stated SLₖ generalization locate the source boundaries.",
+  "source_digest": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9",
+  "target_id": "proposition"
+}
