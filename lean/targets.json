@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133453-170E-KozakiKakeiEvenFriezeDihedral",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(m\\ge 2\\) be an integer with \\(m\\ne 3\\), and set \\(K=\\mathbb C(X)\\). For a \\(2\\times 2m\\) matrix \\(Z\\) over \\(K\\), write \\(D_{i,j}(Z)\\) for the determinant of its columns \\(i,j\\), taken in that order. Call \\(Z\\) double-normalized if all minors on distinct columns are nonzero, its first three columns are \\((0,-1)^{\\mathsf T},(1,0)^{\\mathsf T},(1,1)^{\\mathsf T}\\), and\n\\[\nD_{i,i+1}(Z)=1\\quad(1\\le i<2m),\\qquad D_{1,2m}(Z)=1.\n\\]\n\nCall a permutation \\(\\sigma\\) of the \\(2m\\) columns allowable if, for every double-normalized matrix \\(Z\\), reordering its columns by \\(\\sigma\\) gives a matrix \\(Z^\\sigma\\) with a unique double-normalized representative \\(W\\) of the form\n\\[\nW=LZ^\\sigma R,\\qquad L\\in\\mathrm{GL}_2(K),\\qquad\nR=\\operatorname{diag}(d_1,\\ldots,d_{2m}),\\quad d_i\\in K^\\times.\n\\]\nThe conjecture asserts that \\(\\sigma\\) is allowable if and only if it is a rotation or reflection of the cyclically ordered columns.",
+          "title": "Dihedral symmetry of even Coxeter friezes (Kozaki–Kakei, Conjecture 13)",
+          "value": "The classification determines which column reorderings act on every double-normalized even Coxeter frieze matrix. It asks whether the cyclic order of the columns limits all such reorderings to the dihedral group outside order six."
+        },
+        "zh": {
+          "statement": "设 \\(m\\ge 2\\) 为整数，且 \\(m\\ne 3\\)，令 \\(K=\\mathbb C(X)\\)。对 \\(K\\) 上的 \\(2\\times 2m\\) 矩阵 \\(Z\\)，记 \\(D_{i,j}(Z)\\) 为依次取第 \\(i,j\\) 列所得的行列式。若 \\(Z\\) 的任意两列对应的子式均非零，前三列依次为 \\((0,-1)^{\\mathsf T},(1,0)^{\\mathsf T},(1,1)^{\\mathsf T}\\)，且\n\\[\nD_{i,i+1}(Z)=1\\quad(1\\le i<2m),\\qquad D_{1,2m}(Z)=1,\n\\]\n则称 \\(Z\\) 为双重归一化矩阵。\n\n若对每个双重归一化矩阵 \\(Z\\)，按列置换 \\(\\sigma\\) 重排所得的矩阵 \\(Z^\\sigma\\) 都有唯一形如\n\\[\nW=LZ^\\sigma R,\\qquad L\\in\\mathrm{GL}_2(K),\\qquad\nR=\\operatorname{diag}(d_1,\\ldots,d_{2m}),\\quad d_i\\in K^\\times\n\\]\n的双重归一化代表元 \\(W\\)，则称 \\(\\sigma\\) 为允许置换。猜想断言，\\(\\sigma\\) 是允许置换当且仅当它是列标号所成环的旋转或反射。",
+          "title": "偶数阶考克斯特花边图案的二面体对称性（Kozaki–Kakei 猜想 13）",
+          "value": "这一分类确定哪些列重排能作用于所有偶数阶考克斯特花边图案的双重归一化矩阵。猜想询问，在六阶以外，列标号的循环顺序是否将所有这类重排限制在二面体群内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuta Kozaki",
+          "Saburo Kakei"
+        ],
+        "locator": "arXiv:2611.25785v1, §3, Conjecture 13 (printed p. 9). See §2, equations (12)–(16), (24)–(26), and Theorem 7(ii) (printed pp. 3–6) for the matrix model.",
+        "path": "README.md",
+        "prior_credit": "Kozaki and Kakei give the dihedral action in equations (42)–(44) and report computational verification of Conjecture 13 for m = 2, 4, 5, and 6. They obtain an action of the larger Weyl group W(B₃) at m = 3 using Proposition 11, which credits Affolter, George, and Ramassamy, Lemma 4.2. The TrureTuring contributors formalize the full classification in the conjecture’s stated range.",
+        "revision": "7c9a99d13a4563cbc9f376c491236c20015250fe",
+        "sha256": "8cead5d67e609e99d7ae89395bc974b07bb8d665efdd611688919b86643bc5a9"
+      },
+      "state": "preparing",
+      "target_digest": "7497d07348ea5ff0ff4db768256dfa03cbcb2bc280e72e74a3880e13c6d721dc"
+    }
+  }
 }
